@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import { THEME_FOUC_SCRIPT } from "@concepts-run/kit";
-import { ConceptsFooter, ProgressProvider } from "@concepts-run/kit/ui";
-import { AgenticHeader } from "@/components/AgenticHeader";
-import { COURSES } from "@/data/curriculum";
+import { ConceptsFooter } from "@concepts-run/kit/ui";
+import { SiteHeader } from "@/components/SiteHeader";
+import { getSiteNavLinks, getSubjects } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -23,8 +24,7 @@ export const metadata: Metadata = {
     default: "Agentic Concepts — Interactive Guide to AI Agents",
     template: "%s · Agentic Concepts",
   },
-  description:
-    "Build systems intuition for AI agents visually in the browser — from tool-use loops and context engineering to sandboxes, evals, and multi-agent orchestration.",
+  description: "Understand how autonomous agents work under the hood — tool-use loops, context engineering, planning, memory, sandboxes, evals, and multi-agent orchestration.",
 };
 
 export default function RootLayout({
@@ -32,6 +32,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const navLinks = getSiteNavLinks();
+  const subjects = getSubjects();
+
   return (
     <html
       lang="en"
@@ -44,36 +47,44 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_FOUC_SCRIPT }} />
       </head>
       <body className="flex min-h-full flex-col">
-        <ProgressProvider
-          storageKey="agentic-concepts-progress-v1"
-          courses={COURSES}
-        >
-          <AgenticHeader />
-          <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
-            {children}
-          </main>
-          <ConceptsFooter
-            site="agentic"
-            middleColumnTitle="Five-Course Path"
-            middleColumnContent={
-              <ul className="space-y-2 text-sm">
-                {COURSES.map((course) => (
-                  <li key={course.id}>
-                    <a
-                      href={`#${course.slug}`}
-                      className="text-[var(--ink-secondary)] transition-colors hover:text-[var(--brand-accent)]"
-                    >
-                      <span className="font-mono text-xs text-[var(--ink-muted)]">
-                        0{course.number}
-                      </span>{" "}
-                      {course.shortTitle}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            }
-          />
-        </ProgressProvider>
+        <SiteHeader navLinks={navLinks} />
+        <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+          {children}
+        </main>
+        <ConceptsFooter
+          site="agentic"
+          middleColumnTitle="On This Site"
+          middleColumnContent={
+            <ul className="space-y-2 text-sm">
+              <li>
+                <Link
+                  href="/articles"
+                  className="text-[var(--ink-secondary)] transition-colors hover:text-[var(--brand-accent)]"
+                >
+                  Articles &amp; Tutorials
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/references"
+                  className="text-[var(--ink-secondary)] transition-colors hover:text-[var(--brand-accent)]"
+                >
+                  References
+                </Link>
+              </li>
+              {subjects.map((subject) => (
+                <li key={subject.slug}>
+                  <Link
+                    href={subject.href}
+                    className="text-[var(--ink-secondary)] transition-colors hover:text-[var(--brand-accent)]"
+                  >
+                    {subject.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          }
+        />
       </body>
     </html>
   );

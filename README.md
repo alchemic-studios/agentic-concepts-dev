@@ -1,20 +1,28 @@
 # agenticconcepts.dev
 
-Interactive visual-first curriculum for building AI agents — part of the **Concepts** network ([concepts.run](https://concepts.run)).
+Agentic Concepts — part of the **Concepts** network ([concepts.run](https://concepts.run)).
 
-Built with Next.js 16, React 19, Tailwind CSS v4, and `@concepts-run/kit`.
+## Authoring Content (MDX)
+
+- **Articles & Tutorials:** Add `.mdx` files in `content/articles/`.
+  ```mdx
+  ---
+  title: "Your Article Title"
+  description: "One-sentence summary."
+  date: "2026-12-24"
+  label: "Subject Name"       # Automatically adds this subject to the top nav
+  sublabel: "Subtopic Name"   # Optional nested dropdown item under the subject
+  # Or multiple hierarchical labels:
+  # labels: ["Subject/Subtopic", "Foundations"]
+  ---
+
+  Your MDX content here. You can use `<Callout>`, `<SandboxFrame>`, `<Figure>`, `<QuickCheck>`, or register custom components in `src/components/mdx-components.tsx`.
+  ```
+- **References:** Edit `content/references.mdx` to populate `/references`.
 
 ## Local Development
 
-Ensure `../concepts-kit` is built first (`cd ../concepts-kit && npm install && npm run build`), then:
-
 ```bash
-npm install
-npm run dev
-```
-
-## Static Export (GitHub Pages)
-
-```bash
-GITHUB_PAGES=true npm run build
+cd ../concepts-kit && npm install && npm run build
+cd ../agentic-concepts-dev && npm install && npm run dev
 ```

@@ -4,18 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ConceptsHeader, type NavLinkItem } from "@concepts-run/kit/ui";
 
-const NAV_LINKS: readonly NavLinkItem[] = [
-  { href: "/", label: "Overview" },
-  { href: "/#sandbox", label: "Loop Lab" },
-  { href: "/#curriculum", label: "Curriculum" },
-];
-
-export function AgenticHeader() {
+export function SiteHeader({ navLinks }: { navLinks: readonly NavLinkItem[] }) {
   const pathname = usePathname();
   return (
     <ConceptsHeader
       site="agentic"
-      navLinks={NAV_LINKS}
+      navLinks={navLinks}
       currentPath={pathname}
       LinkComponent={Link}
     />
