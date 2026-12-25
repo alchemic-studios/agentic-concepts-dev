@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@import "@concepts-run/kit/styles/base.css";
+@source "../../node_modules/@concepts-run/kit/dist";
+
+@theme inline {
+  --color-background: var(--surface-page);
+  --color-foreground: var(--ink-primary);
+  --color-card: var(--surface-card);
+  --color-subtle: var(--surface-subtle);
+  --color-muted: var(--ink-secondary);
+  --color-border: var(--border-subtle);
+  --color-accent: var(--brand-accent);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
